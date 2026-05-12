@@ -25,12 +25,15 @@ export async function fetchWeather() {
 
         const data = await response.json()
         const nowUTC = new Date().toISOString()
+        // AN ISO standard is a standardised way of working e.g. in labs - have to followed certain protocol regulations 
         data._last_updated_utc = nowUTC
+
         fs.writeFileSync(WEATHER_FILE, JSON.stringify(data, null, 2))
 
         const header = 'timestamp,city,temperature,description\n'
+        // \n - new line created at the end 
         if (!fs.existsSync(LOG_FILE)) {
-            fs.writeFileSync(LOG_FILE, header)
+            fs.writeFileSync(LOG_FILE, header) // look for data file, if not there, create it
         } else {
             const firstLine = fs.readFileSync(LOG_FILE, 'utf8').split('\n')[0]
             if (firstLine !== 'timestamp,city,temperature,description') {
@@ -40,6 +43,7 @@ export async function fetchWeather() {
 
         const logEntry = `${nowUTC},${city},${data.main.temp},${data.weather[0].description}\n`
         fs.appendFileSync(LOG_FILE, logEntry)
+        // create a new line and add on to the file 
 
         console.log(`Weather data updated for ${city} at ${nowUTC}`)
     } catch (err) {

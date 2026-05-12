@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 
-jobs:
+jobs: 
   test_and_fetch:
     runs-on: ubuntu-latest
     steps:
